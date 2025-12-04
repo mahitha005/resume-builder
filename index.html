@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Form Section (Left) -->
+    <div class="form-section">
+        <h2>Resume Builder</h2>
+        <p class="step-indicator">Step <span id="stepNumber">1</span> of 4</p>
+
+        <!-- STEP 1: Basic Details -->
+        <div class="form-step active" id="step-1">
+            <h3>Basic Details</h3>
+
+            <label for="nameInput">Name</label>
+            <input type="text" id="nameInput" placeholder="Enter your full name">
+
+            <label for="emailInput">Email</label>
+            <input type="email" id="emailInput" placeholder="example@gmail.com">
+
+            <label for="phoneInput">Phone</label>
+            <input type="text" id="phoneInput" placeholder="+91-XXXXXXXXXX">
+
+            <label for="locationInput">Location</label>
+            <input type="text" id="locationInput" placeholder="City, Country">
+
+            <label for="githubInput">GitHub</label>
+            <input type="text" id="githubInput" placeholder="github.com/username">
+
+            <label for="linkedinInput">LinkedIn</label>
+            <input type="text" id="linkedinInput" placeholder="linkedin.com/in/username">
+
+            <label for="portfolioInput">Portfolio / Website</label>
+            <input type="text" id="portfolioInput" placeholder="your-portfolio.com">
+        </div>
+
+        <!-- STEP 2: Summary & Skills -->
+        <div class="form-step" id="step-2">
+            <h3>Professional Summary</h3>
+            <label>
+                <input type="checkbox" id="includeSummary" checked>
+                Add Professional Summary
+            </label>
+            <textarea id="summaryInput" placeholder="Write 2–3 lines about yourself"></textarea>
+
+            <h3>Skills</h3>
+            <label>
+                <input type="checkbox" id="includeSkills" checked>
+                Add Skills
+            </label>
+
+            <div class="inline-add">
+                <input type="text" id="skillInput" placeholder="Enter a skill (e.g. Java, React)">
+                <button type="button" onclick="addSkill()">Add</button>
+            </div>
+            <small>Each click = one skill. They will be shown as bullet points.</small>
+            <ul id="skillListForm" class="mini-list"></ul>
+        </div>
+
+        <!-- STEP 3: Education & Experience -->
+        <div class="form-step" id="step-3">
+            <h3>Education</h3>
+            <label>
+                <input type="checkbox" id="includeEdu" checked>
+                Add Education
+            </label>
+            <label for="eduHeadingInput">Heading</label>
+            <input type="text" id="eduHeadingInput" placeholder="B.Tech IT | SVECW | 2023–2027">
+
+            <label for="eduDetailsInput">More Details (line by line)</label>
+            <textarea id="eduDetailsInput" placeholder="CGPA: 8.66&#10;Information Technology"></textarea>
+
+            <button type="button" onclick="addEducation()">Add Education</button>
+            <ul id="eduListForm" class="mini-list"></ul>
+
+            <h3>Experience</h3>
+            <label>
+                <input type="checkbox" id="includeExp">
+                Add Experience
+            </label>
+            <label for="expHeadingInput">Heading</label>
+            <input type="text" id="expHeadingInput" placeholder="SDE Intern | Amazon | May–Jul 2025">
+
+            <label for="expDetailsInput">More Details (line by line)</label>
+            <textarea id="expDetailsInput" placeholder="Built monitoring system&#10;Created automation dashboards&#10;Reduced manual work"></textarea>
+
+            <button type="button" onclick="addExperience()">Add Experience</button>
+            <ul id="expListForm" class="mini-list"></ul>
+        </div>
+
+        <!-- STEP 4: Projects, Achievements, Positions, Design -->
+        <div class="form-step" id="step-4">
+            <h3>Projects</h3>
+            <label>
+                <input type="checkbox" id="includeProjects">
+                Add Projects
+            </label>
+            <label for="projectHeadingInput">Heading</label>
+            <input type="text" id="projectHeadingInput" placeholder="FestivePal | React, Node.js">
+
+            <label for="projectDetailsInput">More Details (line by line)</label>
+            <textarea id="projectDetailsInput" placeholder="What it does&#10;Your contribution&#10;Impact / users"></textarea>
+
+            <button type="button" onclick="addProject()">Add Project</button>
+            <ul id="projectListForm" class="mini-list"></ul>
+
+            <h3>Achievements</h3>
+            <label>
+                <input type="checkbox" id="includeAch">
+                Add Achievements
+            </label>
+            <label for="achHeadingInput">Heading</label>
+            <input type="text" id="achHeadingInput" placeholder="Short Film Contest – 1st Prize">
+
+            <label for="achDetailsInput">More Details (optional)</label>
+            <textarea id="achDetailsInput" placeholder="Organizer, year, description"></textarea>
+
+            <button type="button" onclick="addAchievement()">Add Achievement</button>
+            <ul id="achListForm" class="mini-list"></ul>
+
+            <h3>Positions of Responsibility</h3>
+            <label>
+                <input type="checkbox" id="includePos">
+                Add Positions
+            </label>
+            <label for="posHeadingInput">Heading</label>
+            <input type="text" id="posHeadingInput" placeholder="Campus Ambassador | Org | Duration">
+
+            <label for="posDetailsInput">More Details (line by line)</label>
+            <textarea id="posDetailsInput" placeholder="What you handled&#10;Events / impact"></textarea>
+
+            <button type="button" onclick="addPosition()">Add Position</button>
+            <ul id="posListForm" class="mini-list"></ul>
+
+            <h3>Design Preferences</h3>
+
+            <label for="colorInput">Theme Color (headings / border)</label>
+            <input type="color" id="colorInput" value="#222222">
+
+            <label for="fontSizeInput">Font Size</label>
+            <select id="fontSizeInput">
+                <option value="13px">Small</option>
+                <option value="14px" selected>Medium</option>
+                <option value="16px">Large</option>
+            </select>
+
+            <label for="alignInput">Body Text Alignment</label>
+            <select id="alignInput">
+                <option value="left" selected>Left</option>
+                <option value="center">Center</option>
+            </select>
+
+            <label for="headerAlignInput">Header Alignment (Name)</label>
+            <select id="headerAlignInput">
+                <option value="left">Left</option>
+                <option value="center" selected>Center</option>
+            </select>
+        </div>
+
+        <!-- Step Controls + Actions -->
+        <div class="step-controls">
+            <button type="button" id="backBtn" onclick="prevStep()" disabled>Back</button>
+            <button type="button" id="nextBtn" onclick="nextStep()">Next</button>
+        </div>
+
+        <div class="button-row">
+            <button type="button" onclick="generateResume()">Generate Resume</button>
+            <button type="button" onclick="window.print()">Download / Print</button>
+        </div>
+
+        <!-- ATS Score -->
+        <div id="atsBox">
+            <h3>ATS Score</h3>
+            <p id="atsScoreText">Generate your resume to see ATS score.</p>
+        </div>
+    </div>
+
+    <!-- Resume Preview (Right) -->
+    <div class="resume-section" id="resumeOutput">
+
+        <div class="resume-header">
+            <h1 id="nameDisplay">Your Name</h1>
+            <div id="contactDisplay" class="contact-info">
+                email@example.com | +91 XXXXX XXXXX | City, Country
+            </div>
+        </div>
+
+        <div id="summarySection" class="section" style="display:none;">
+            <h2>Professional Summary</h2>
+            <p id="summaryDisplay"></p>
+        </div>
+
+        <div id="eduSection" class="section" style="display:none;">
+            <h2>Education</h2>
+            <ul id="eduDisplay"></ul>
+        </div>
+
+        <div id="skillsSection" class="section" style="display:none;">
+            <h2>Skills</h2>
+            <ul id="skillsDisplay"></ul>
+        </div>
+
+        <div id="expSection" class="section" style="display:none;">
+            <h2>Work Experience</h2>
+            <ul id="expDisplay"></ul>
+        </div>
+
+        <div id="projectSection" class="section" style="display:none;">
+            <h2>Projects</h2>
+            <ul id="projectDisplay"></ul>
+        </div>
+
+        <div id="achSection" class="section" style="display:none;">
+            <h2>Achievements</h2>
+            <ul id="achDisplay"></ul>
+        </div>
+
+        <div id="posSection" class="section" style="display:none;">
+            <h2>Positions of Responsibility</h2>
+            <ul id="posDisplay"></ul>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
